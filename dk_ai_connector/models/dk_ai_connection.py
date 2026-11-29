@@ -116,9 +116,6 @@ class DkAiConnection(models.Model):
         # A stable identifier for this Odoo installation.
         instance_uid = self._get_instance_uid()
 
-        if not instance_uid:
-            instance_uid = self.env.cr.dbname
-
         try:
             response = requests.post(
                 f"{self.dk_ai_url.rstrip('/')}/api/odoo/pairing/register",
